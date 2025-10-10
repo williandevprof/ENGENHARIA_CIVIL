@@ -1,0 +1,325 @@
+<div class="app-body">
+    <main class="main d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mx-auto">
+            <div class="card mx-4">
+              <div class="card-body p-4">
+                <form [formGroup]="f" novalidate>
+
+                    <div [hidden]="hideFormPersonalData">
+                        <h1>Cadastre-se</h1>
+
+                        <p class="text-muted">Dados do seu usuário</p>
+                    
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': f.controls['name'].valid,
+                            'has-error': f.controls['name'].invalid && (f.controls['name'].touched || f.controls['name'].dirty)}">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"> <i class="fa fa-user-plus fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="text" formControlName="name" class="form-control" placeholder="Nome" autocomplete="username" required>
+                                                    
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['name'].invalid && (f.controls['name'].touched || f.controls['name'].dirty)">
+                                Campo obrigatório com no mínimo 3 Caracteres.
+                            </span>
+                        </div>
+
+                        
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': f.controls['phone'].valid,
+                            'has-error': f.controls['phone'].invalid && (f.controls['phone'].touched || f.controls['phone'].dirty)}">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"> <i class="fa fa-phone-square fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="text" formControlName="phone" mask="(00) 0 0000-0000" class="form-control" placeholder="Telefone" autocomplete="username" required>
+                                                    
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['phone'].invalid && (f.controls['phone'].touched || f.controls['phone'].dirty)">
+                                Campo obrigatório com no mínimo 10 Caracteres.
+                            </span>
+                        </div>
+                        
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': f.controls['email'].valid,
+                            'has-error': f.controls['email'].invalid && (f.controls['email'].touched || f.controls['email'].dirty)}">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-envelope fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="text" formControlName="email" class="form-control" placeholder="Email" autocomplete="username" required>
+                                                    
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span *ngIf="f.controls['email'].valid" class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span>
+                            <span *ngIf="f.controls['email'].invalid && (f.controls['email'].touched || f.controls['email'].dirty)">
+                                <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+                                <span class="text-danger">E-mail inválido, exemplo de email: carol@gmail.com.</span>
+                            </span>
+                        </div>
+                        
+                        <div class="input-group mb-2" [ngClass]="{'has-success': f.controls['password'].valid,
+                            'has-error': f.controls['password'].invalid && (f.controls['password'].touched || f.controls['password'].dirty)}">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"> <i class="fa fa-lock fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="password" formControlName="password" class="form-control" placeholder="Senha" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['password'].invalid && (f.controls['password'].touched || f.controls['password'].dirty)">
+                                Campo obrigatório com senha de no mínimo 8 Caracteres.
+                            </span>
+                        </div>
+
+                        <div class="input-group mb-2" [ngClass]="{'has-success': f.controls['confirmPassword'].valid,
+                        'has-error': f.controls['confirmPassword'].invalid && (f.controls['confirmPassword'].touched || f.controls['confirmPassword'].dirty)}">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"> <i class="fa fa-lock fa-lg mt-2"></i></span>
+                        </div>
+                        <input required (ngModelChange)="changeConfirmPassword($event)" type="password" formControlName="confirmPassword" class="form-control" placeholder="Confirme a senha" autocomplete="current-password">
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="!verifyEqualsPass && (f.controls['confirmPassword'].touched || f.controls['confirmPassword'].dirty)">
+                                Senha e confirmar senha devem serem iguais.
+                            </span>
+                        </div>
+                        
+                       
+                        <div class="card-footer p-4">
+                            <div class="row">
+                              <div class="col-6">
+                                
+                              </div>
+                              <div class="col-6">
+                                <button (click)="showFormAddressData()" class="btn btn-block btn-twitter" type="button"><span>Próximo <i class="fa fa-arrow-right fa-lg mt-2"></i></span></button>
+                              </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- fom do form personal data e começo do form de endereço -->
+
+
+                    <div [hidden]="hideFormAddressData">
+                        <h1>Cadastre-se</h1>
+                    
+                        <p class="text-muted">Dados de endereço</p>
+                    
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': f.controls['zip_code'].valid,
+                            'has-error': f.controls['zip_code'].invalid && (f.controls['zip_code'].touched || f.controls['zip_code'].dirty)}">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-envelope-open fa-lg mt-2"></i></span>
+                            </div>
+                            <input mask="00000-000" (ngModelChange)="getAddressByCep($event)" type="text" formControlName="zip_code" class="form-control" placeholder="Cep" autocomplete="userzip_code" required>
+                                                    
+                        </div>
+                    
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['zip_code'].invalid && (f.controls['zip_code'].touched || f.controls['zip_code'].dirty)">
+                                Campo obrigatório com no mínimo 8 Caracteres.
+                            </span>
+                        </div>
+                        
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': f.controls['address'].valid,
+                            'has-error': f.controls['address'].invalid && (f.controls['address'].touched || f.controls['address'].dirty)}">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-street-view fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="text" formControlName="address" class="form-control" placeholder="Endereço" autocomplete="userzip_code" required>
+                                                    
+                        </div>
+                    
+                        <div class="input-group mb-2">
+                            <span *ngIf="f.controls['address'].valid" class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span>
+                            <span *ngIf="f.controls['address'].invalid && (f.controls['address'].touched || f.controls['address'].dirty)">
+                                <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+                                <span class="text-danger">Campo obrigatório com no mínimo 3 Caracteres.</span>
+                            </span>
+                        </div>
+                        
+                        <div class="input-group mb-2" [ngClass]="{'has-success': f.controls['number_address'].valid,
+                            'has-error': f.controls['number_address'].invalid && (f.controls['number_address'].touched || f.controls['number_address'].dirty)}">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-home fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="number" formControlName="number_address" class="form-control" placeholder="Número" autocomplete="current-number_address" required>
+                        </div>
+                    
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['number_address'].invalid && (f.controls['number_address'].touched || f.controls['number_address'].dirty)">
+                                Campo obrigatório com no mínimo 1 Caracter.
+                            </span>
+                        </div>
+                    
+                        <div class="input-group mb-2" [ngClass]="{'has-success': f.controls['complement'].valid,
+                        'has-error': f.controls['complement'].invalid && (f.controls['complement'].touched || f.controls['complement'].dirty)}">
+
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="icon-directions icons font-2xl d-block mt-1"></i></span>
+                            </div>
+                            <input type="text" formControlName="complement" class="form-control" placeholder="Complemento" autocomplete="usercomplement" required>
+                                                    
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['complement'].invalid && (f.controls['complement'].touched || f.controls['complement'].dirty)">
+                                Campo obrigatório com no mínimo 4 Caracter.
+                            </span>
+                        </div>
+
+                            
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': 	
+                            f.controls['district'].valid,
+                            'has-error': f.controls['district'].invalid && (f.controls['district'].touched || f.controls['district'].dirty)}">
+
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="icon-location-pin icons font-2xl d-block mt-1"></i></span>
+                            </div>
+                            <input type="text" formControlName="district" class="form-control" placeholder="Bairro" autocomplete="userdistrict" required>
+                                                    
+                            </div>
+
+                            <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['district'].invalid && (f.controls['district'].touched || f.controls['district'].dirty)">
+                                Campo obrigatório com no mínimo 3 Caracteres.
+                            </span>
+                        </div>
+
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': 	
+                            f.controls['city'].valid,
+                            'has-error': f.controls['city'].invalid && (f.controls['city'].touched || f.controls['city'].dirty)}">
+
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"> <i class="fa fa-building fa-lg mt-2"></i></span>
+                            </div>
+                            <input type="text" formControlName="city" class="form-control" placeholder="Cidade" autocomplete="usercity" required>
+                                                    
+                            </div>
+
+                            <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['city'].invalid && (f.controls['city'].touched || f.controls['city'].dirty)">
+                                Campo obrigatório com no mínimo 3 Caracteres.
+                            </span>
+                        </div>
+
+                        <div class="input-group mb-2  has-feedback" [ngClass]="{'has-success': 	
+                            f.controls['state'].valid,
+                            'has-error': f.controls['state'].invalid && (f.controls['state'].touched || f.controls['state'].dirty)}">
+
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="flag-icon flag-icon-br h1" title="br" id="br"></i></span>
+                            </div>
+                            <input type="text" formControlName="state" class="form-control" placeholder="Estado" autocomplete="userstate" required>
+                                                    
+                            </div>
+
+                            <div class="input-group mb-2">
+                            <span class="text-danger" *ngIf="f.controls['state'].invalid && (f.controls['state'].touched || f.controls['state'].dirty)">
+                                Campo obrigatório com no mínimo 2 Caracteres.
+                            </span>
+                        </div>
+                        
+                        <div class="card-footer p-4">
+                            <div class="row">
+                              <div class="col-6">
+                                <button (click)="showFormPersonalData()" class="btn btn-block btn-facebook" type="button"><span>Anterior <i class="fa fa-arrow-left fa-lg mt-2"></i></span></button>
+                              </div>
+                              <div class="col-6">
+                                <button  (click)="showFormImageData()" class="btn btn-block btn-twitter" type="button"><span>Próximo <i class="fa fa-arrow-right fa-lg mt-2"></i></span></button>
+                              </div>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <!-- fim do form de endereço e começo do form de foto -->
+                    <div [hidden]="hideFormImageData">
+                        <h1>Cadastre-se</h1>
+                    
+                        <p class="text-muted">Selecione sua foto</p>
+                    
+                        <div class="input-group mb-2">
+                            
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-file-photo-o fa-lg mt-2"></i></span>
+                            </div>
+                            <input (change)="fileChangeEvent($event)" type="file" class="form-control" placeholder="Imagem">
+                                                    
+                        </div>
+                    
+                                           
+                    
+                        <div class="row" style="margin-top: 5%;">
+                            <div class="text-center col-md-8">
+                                <h5>Imagem Recortada</h5>
+                                <image-cropper 
+                                [imageChangedEvent]="imageChangedEvent" 
+                                [maintainAspectRatio]="true" 
+                                [aspectRatio]="4 / 4"
+                                [resizeToWidth]="256" 
+                                format="png" 
+                                (imageCropped)="imageCropped($event)" 
+                                (imageLoaded)="imageLoaded(croppedImage)"
+                                (cropperReady)="cropperReady()" 
+                                (loadImageFailed)="loadImageFailed()"></image-cropper>
+                            </div>
+                            
+                        </div>
+    
+                        <div class="row">
+                            <div class="text-center col-md-4">
+                                <h5>Visualização</h5>
+                                <img [src]="croppedImage" />
+                            </div>
+                        </div>
+                    
+                    
+                        <div class="card-footer p-4">
+                            <div class="row">
+                              <div class="col-6">
+                                <button (click)="showFormAddressData()" class="btn btn-block btn-facebook" type="button"><span>Anterior <i class="fa fa-arrow-left fa-lg mt-2"></i></span></button>
+                              </div>                            
+                            </div>
+                        </div>
+
+                    </div>   
+                          
+                    <!-- fim do form de fotos-->
+
+                    <div class="card-footer p-4">
+                        <div class="row">
+                            <button (click)="saveRecordUser()" [disabled]="f.invalid || !verifyEqualsPass" type="button" class="btn btn-block btn-success"><span> Salvar <i class="fa fa-save fa-lg mt-4"></i></span></button>
+                        </div>
+                    </div>
+                    
+                    
+                </form>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Modal</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      This is a modal.
+    </div>
+  </ng-template>

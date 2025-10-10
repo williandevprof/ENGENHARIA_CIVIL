@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">      
+      <ion-menu-button></ion-menu-button>
+      <ion-title>
+        Detalhes do Processo
+      </ion-title>
+      <ion-avatar>
+        <img src="{{user.image}}">
+      </ion-avatar>
+    </ion-buttons>
+      
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <h2>Imagens do Processo</h2>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12">
+
+        <ion-slides pager="true" [options]="slideOptsOne" #slideWithNav
+          (ionSlideDidChange)="SlideDidChange(sliderOne,slideWithNav)">
+          <ion-slide *ngFor="let img of images">
+            <img src="{{img.base64image}}">
+            
+          </ion-slide>
+        </ion-slides>
+
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+
+  
+</ion-content>

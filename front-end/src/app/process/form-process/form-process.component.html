@@ -1,0 +1,94 @@
+<div class="animated fadeIn">
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="card">
+                <div class="card-header">
+                    <strong>Cadastro de </strong> Processos
+                </div>
+                
+                <form [formGroup]="f" novalidate class="form-horizontal">
+                    <div class="card-body">
+                                
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label>Selecione um tipo de processo!</label>                      
+                                <select formControlName="idprocess_type" class="form-control">
+                                    <option *ngFor="let p of processType" [value]="p.idprocess_type">
+                                        {{p.process_description}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div> 
+                        
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label>Resumo do processo:</label>                      
+                                <textarea formControlName="process_summary" class="form-control">
+                                    
+                                </textarea>
+                            </div>
+                        </div>     
+
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fa fa-file-photo-o fa-lg mt-2"></i></span>
+                                </div>
+                                <input (change)="fileChangeEvent($event)" type="file" class="form-control" placeholder="Imagem">
+                                                        
+                            </div>
+                        </div>    
+                        
+                        <div class="form-group row">
+                            <div class="col-md-12">                  
+                                                   
+                                <h5>Imagem Recortada</h5>
+                                <image-cropper 
+                                [imageChangedEvent]="imageChangedEvent" 
+                                [maintainAspectRatio]="true" 
+                                [aspectRatio]="4 / 4"
+                                [resizeToWidth]="256" 
+                                format="png" 
+                                (imageCropped)="imageCropped($event)" 
+                                (imageLoaded)="imageLoaded(croppedImage)"
+                                (cropperReady)="cropperReady()" 
+                                (loadImageFailed)="loadImageFailed()"></image-cropper>
+                            </div>
+                                
+                        </div>
+                         
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <button (click)="confirmImage()"  type="button" class="btn btn-sm btn-primary"><i class="fa fa-camera"></i> Confirmar</button>
+                            </div>                                
+                        </div>        
+                               
+                            
+                    </div> <!-- fechamento do card-->
+                     
+
+                    <div class="card-footer">
+                        <button (click)="saveProcess()" [disabled]="f.invalid" type="button" class="btn btn-sm btn-success"><i class="fa fa-save"></i> Salvar</button>
+                        <button (click)="backToProcessList()" type="button" class="btn btn-sm btn-danger"><i class="fa fa-arrow-left"></i> Cancelar</button>
+                    </div>
+
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</div><!--/.row-->
+
+<ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Modal</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      This is a modal.
+    </div>
+  </ng-template>
+      

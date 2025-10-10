@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">      
+      <ion-menu-button></ion-menu-button>
+      <ion-title>
+        Home Page
+      </ion-title>
+      <ion-avatar>
+        <img src="{{user.image}}">
+      </ion-avatar>
+    </ion-buttons>
+      
+  </ion-toolbar>
+  <ion-avatar>
+    <!--img src="{{usuario.imagem}}"-->
+  </ion-avatar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <div id="container">
+    
+    <strong>Seja bem vindo {{user.name}}</strong>
+    <p></p>
+  </div>
+</ion-content>

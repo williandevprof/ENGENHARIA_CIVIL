@@ -1,0 +1,88 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>WT - SOFT</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="f" novalidate> 
+
+     <!-- form de login -->
+    <div [hidden]="hideFormLogin">
+
+      <ion-item>
+        <ion-input
+          type="text"
+          formControlName="email"
+          placeholder="Insira seu Email"
+        ></ion-input>
+        <ion-icon name="mail-outline"></ion-icon>        
+      </ion-item> 
+      
+      <ion-item>
+        <ion-input
+          type="password"
+          formControlName="password"
+          placeholder="Senha"
+        ></ion-input>
+        <ion-icon name="bag-check-outline"></ion-icon>
+      </ion-item>
+
+      <ion-button (click)="onSubmit()" expand="block" [disabled]="f.invalid" type="submit">
+        Acessar
+      </ion-button>
+
+      <br>
+      <ion-label color="primary" (click)="forgotPassword()"
+        >Esqueci minha senha</ion-label>
+    
+    </div>  <!-- fim do form de login -->
+
+    <!-- form do email para recuperar senha -->
+    <div [hidden]="hideFormEmailforgotPassword">
+      <ion-item>
+        <ion-input
+          type="email"
+          formControlName="emailforgotPassword"
+          placeholder="Insira seu Email"
+        ></ion-input>
+        <ion-icon name="mail-outline"></ion-icon>
+      </ion-item>
+  
+      <ion-button expand="block" (click)="recoverPassword()"> Enviar </ion-button>
+      
+      <ion-button
+        (click)="backToLogin()"
+        expand="block"
+        color="danger">
+          Cancelar
+        <ion-icon name="trash" slot="end"></ion-icon>
+      </ion-button>
+    </div> <!-- fim do form do email para recuperar senha --> 
+
+    <!-- form do validar codigo -->
+    <div [hidden]="hideFormCodeVerify">
+      <ion-item>
+        <ion-input
+          type="text"
+          formControlName="code"
+          placeholder="Insira o código"
+        ></ion-input>
+        <ion-icon name="mail-outline"></ion-icon>
+      </ion-item>
+  
+      <ion-button expand="block" (click)="codeVerify()"> Validar </ion-button>
+      
+      <ion-button
+        (click)="backToLogin()"
+        expand="block"
+        color="danger">
+          Cancelar
+        <ion-icon name="trash" slot="end"></ion-icon>
+      </ion-button>
+
+    </div>  
+
+  </form>        
+      
+</ion-content>

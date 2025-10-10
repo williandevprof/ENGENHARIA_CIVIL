@@ -1,0 +1,83 @@
+<div class="animated fadeIn">
+    
+    <!--/.row-->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <button (click)="backToProcessList()" class="btn btn-info">
+                <i class="fa fa-arrow-left fa-lg mt-1"></i>
+                Voltar
+            </button>  
+            <i class="fa fa-align-justify"></i> Detalhes Processo
+          </div>
+          <div class="card-body">
+           
+                                   
+            <table class="table table-bordered table-striped table-sm">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Tipo de Processo</th>
+                  <th>Resumo</th>
+                  <th>Status</th>
+                  
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of process">
+                  <td>{{p.idprocess}}</td>
+                  <td>{{p.process_description}}</td>
+                  <td>{{p.process_summary}}</td>
+                  <td>{{p.description_status}}</td>
+                  
+                </tr>                
+              </tbody>
+            </table>
+            <nav>
+              <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#">Prev</a></li>
+                <li class="page-item active">
+                  <a class="page-link" href="#">1</a>
+                </li>
+                
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">4</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <!--/.col-->
+    </div>
+    <!--/.row-->
+
+
+    <!-- carrosel -->
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card">
+              <div class="card-header">
+                Imagens
+                <div class="card-header-actions">
+                  
+                </div>
+              </div>
+              <div class="card-body">
+                <carousel [interval]="false">
+                  <slide  *ngFor="let img of images">
+                    <img src="{{img.base64image}}" alt="First slide" style="display: block; width: 100%;">
+                  </slide>
+                  
+                </carousel>
+              </div>
+            </div>
+        </div>
+    </div>
+
+
+
+  </div>
+  

@@ -1,0 +1,7 @@
+{
+  "name": "appclubs",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

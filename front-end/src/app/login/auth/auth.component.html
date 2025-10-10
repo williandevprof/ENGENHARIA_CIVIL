@@ -1,0 +1,134 @@
+<div class="app-body">
+    <main class="main d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 mx-auto">
+            <div class="card-group">
+              <div class="card p-4">
+                <div class="card-body">
+                  <form [formGroup]="f" novalidate>  <!-- começo da tag form -->
+                    <h1>WT SOFT</h1>
+
+                    <!-- form de login -->
+                    <div [hidden]="hideFormLogin">
+
+                      <p class="text-muted">Insira seu email e senha para acessar!</p>
+                      <div class="input-group mb-3  has-feedback" [ngClass]="{'has-success': f.controls['email'].valid,
+                      'has-error': f.controls['email'].invalid && (f.controls['email'].touched || f.controls['email'].dirty)}">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"><i class="icon-envelope"></i></span>
+                        </div>
+                        <input type="text" formControlName="email" class="form-control" placeholder="Email" autocomplete="username" required>
+                        <span *ngIf="f.controls['email'].valid" class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span>
+                        <span *ngIf="f.controls['email'].invalid && (f.controls['email'].touched || f.controls['email'].dirty)">
+                            <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+                            <span class="text-danger">E-mail inválido, exemplo de email: carol@gmail.com.</span>
+                        </span>
+                      </div>
+                      <div class="input-group mb-4" [ngClass]="{'has-success': f.controls['password'].valid,
+                      'has-error': f.controls['password'].invalid && (f.controls['password'].touched || f.controls['password'].dirty)}">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"><i class="icon-lock"></i></span>
+                        </div>
+                        <input type="password" formControlName="password" class="form-control" placeholder="Password" autocomplete="current-password" required>
+                        <span class="text-danger" *ngIf="f.controls['password'].invalid && (f.controls['password'].touched || f.controls['password'].dirty)">
+                          Campo obrigatório com senha de no mínimo 8 Caracteres.
+                      </span>
+                      </div>
+                      <div class="row">
+                        <div class="col-6">
+                          <button type="button" [disabled]="f.invalid" (click)="onSubmit()" class="btn btn-primary px-4">Acessar </button>
+                        </div>
+                        <div class="col-6 text-right">
+                          <button (click)="forgotPassword()" type="button" class="btn btn-link px-0">Esqueci minha senha?</button>
+                        </div>
+                      </div>
+                    </div>  
+                    <!-- fim do form de login -->
+
+                    <!-- form do email para recuperar senha -->
+                    <div [hidden]="hideFormEmailforgotPassword">
+                      
+                      <div class="input-group mb-3  has-feedback" [ngClass]="{'has-success': f.controls['emailforgotPassword'].valid,
+                      'has-error': f.controls['emailforgotPassword'].invalid && (f.controls['emailforgotPassword'].touched || f.controls['emailforgotPassword'].dirty)}">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"><i class="icon-envelope"></i></span>
+                        </div>
+                        <input type="text" formControlName="emailforgotPassword" class="form-control" placeholder="Insira seu email para receber o código">
+                        <span *ngIf="f.controls['emailforgotPassword'].valid" class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span>
+                        <span *ngIf="f.controls['emailforgotPassword'].invalid && (f.controls['emailforgotPassword'].touched || f.controls['emailforgotPassword'].dirty)">
+                            <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+                            <span class="text-danger">E-mail inválido, exemplo de email: carol@gmail.com.</span>
+                        </span>
+                        
+                      </div>
+
+                      <div class="row">
+                        <div class="col-12">
+                          <button type="button" (click)="recoverPassword()" class="btn btn-primary px-4">Enviar Código </button>
+                          <button (click)="backToLogin()" type="button" class="btn btn-danger px-4"><i class="fa fa-arrow-left"></i> Cancelar</button>
+                        </div>
+                      </div>  
+
+                    </div>  
+                    <!-- fim do form do email para recuperar senha -->
+
+
+                    <!-- form do validar codigo -->
+                    <div [hidden]="hideFormCodeVerify">
+                      
+                      <div class="input-group mb-3  has-feedback" [ngClass]="{'has-success': f.controls['code'].valid,
+                      'has-error': f.controls['code'].invalid && (f.controls['code'].touched || f.controls['code'].dirty)}">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text"><i class="bi bi-code-slash"></i></span>
+                        </div>
+                        <input type="number" formControlName="code" class="form-control" placeholder="Insira o código recebido em seu email">
+                        <span *ngIf="f.controls['code'].valid" class="glyphicon glyphicon-ok form-control-feedback" aria-hidden="true"></span>
+                        <span *ngIf="f.controls['code'].invalid && (f.controls['code'].touched || f.controls['code'].dirty)">
+                            <span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+                           
+                        </span>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-12">
+                          <button type="button" (click)="codeVerify()" class="btn btn-primary px-4">Validar Código </button>
+                          <button (click)="backToLogin()" type="button" class="btn btn-danger px-4"><i class="fa fa-arrow-left"></i> Cancelar</button>
+                        </div>
+                      </div>  
+
+                    </div>  
+                    <!-- fim do form do email para recuperar senha -->
+                  
+                  </form> <!-- fim da tag form -->
+                  
+                </div>
+              </div>
+              <div class="card text-white bg-primary py-5 d-md-down-none" style="width:44%">
+                <div class="card-body text-center">
+                  <div>
+                    <h2>Novo Cadastro</h2>
+                    <p>Cadastre-se para usar o sistema.</p>
+                    <button (click)="openFormRecordUsers()" type="button" class="btn btn-primary active mt-3">Me Cadastrar!</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Modal</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      This is a modal.
+    </div>
+  </ng-template>
+  

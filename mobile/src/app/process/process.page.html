@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">      
+      <ion-menu-button></ion-menu-button>
+      <ion-title>
+        Processos
+      </ion-title>
+      <ion-avatar>
+        <img src="{{user.image}}">
+      </ion-avatar>
+    </ion-buttons>
+      
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-list>
+    <ion-item *ngFor="let p of listProcess">
+      
+      <p *ngIf="user.idtype_users == 1">
+        {{p.name}} &nbsp;&nbsp; 
+      </p>
+      <p>        
+        {{p.idprocess}} -
+        {{p.description_status}} 
+
+      </p>
+      <ion-button (click)="showDetailsProcess(p.idprocess)" expand="block" type="button">
+        Detalhes
+      </ion-button>
+    
+    </ion-item>
+  </ion-list> 
+  
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="newProcess()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

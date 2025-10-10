@@ -1,0 +1,82 @@
+<div class="animated fadeIn">
+    
+    <!--/.row-->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <i class="fa fa-align-justify"></i> <b *ngIf="user.idtype_users == 2">Meus</b> Processos  
+          </div>
+          <div class="card-body">
+           
+            <div class="row" *ngIf="user.idtype_users == 2">
+              <div class="col-6 col-sm-4 col-md-2 col-xl mb-3 mb-xl-0">
+                <button (click)="newProcess()" type="button" class="btn btn-primary">Novo Processo <i class="fa fa-exchange fa-lg mt-1"></i></button>
+              </div>
+            </div><br>
+                       
+            <table class="table table-bordered table-striped table-sm">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th *ngIf="user.idtype_users == 1">Autor</th>
+                  <th>Tipo de Processo</th>
+                  <th>Resumo</th>
+                  <th>Status</th>
+                  <th>Detalhes</th>
+                  <th *ngIf="user.idtype_users == 1">Alterar Status</th>                  
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of listProcess">
+                  <td>{{p.idprocess}}</td>
+                  <td *ngIf="user.idtype_users == 1">{{p.name}}</td>
+                  <td>{{p.process_description}}</td>
+                  <td>{{p.process_summary}}</td>
+                  <td>{{p.description_status}}</td>
+                  <td><button (click)="showDetailsProcess(p.idprocess)" class="btn btn-success">Detalhes</button></td>
+                  <td *ngIf="user.idtype_users == 1">
+                    <button (click)="openModal(template, p)" class="btn btn-secondary">Alterar <i class="fa fa-pencil fa-lg mt-2"></i></button>
+                  </td>
+                </tr>                
+              </tbody>
+            </table>
+            <nav>
+              <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#">Prev</a></li>
+                <li class="page-item active">
+                  <a class="page-link" href="#">1</a>
+                </li>
+                
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">4</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+      <!--/.col-->
+    </div>
+    <!--/.row-->
+  </div>
+  
+  <ng-template #template>
+    <div class="modal-header">
+      <h4 class="modal-title pull-left">Alterar Status do Processo {{processModal.idprocess}}</h4>
+      <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label>Selecione um Status!</label>                      
+      <select [(ngModel)]="processStatus" class="form-control">
+          <option *ngFor="let ps of listProcessStatus" [value]="ps.idprocess_status">
+              {{ps.description_status	}}
+          </option>
+      </select>
+      <br>
+      <button (click)="updateProcessStatus()" type="button" class="btn btn-success">Confirmar</button>
+    </div>
+  </ng-template>
